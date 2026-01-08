@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test - Doctor Tab</title>
+    <style>
+        .tab-btn { padding: 10px; margin: 5px; cursor: pointer; }
+        .tab-btn.active { background: blue; color: white; }
+        .form { display: none; padding: 20px; border: 1px solid #ccc; }
+        .form.active { display: block; }
+    </style>
+</head>
+<body>
+    <h1>Simple Test</h1>
+    <button class="tab-btn active" onclick="testSwitch('patient', this)">Patient</button>
+    <button class="tab-btn" onclick="testSwitch('doctor', this)">Doctor</button>
+    
+    <div id="patient-form" class="form active">Patient Form</div>
+    <div id="doctor-form" class="form">Doctor Form</div>
+    
+    <script>
+        function testSwitch(type, element) {
+            console.log('Test switch called:', type);
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.form').forEach(form => form.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById(type + '-form').classList.add('active');
+        }
+        console.log('Test page loaded');
+    </script>
+</body>
+</html>
+

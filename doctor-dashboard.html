@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Helix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <div class="site-logo" aria-label="Helix logo - doctor">
+                    <img src="images/healix-logo-main.png" alt="Helix Logo" class="logo-image">
+                    <div class="logo-text">HEALIX</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('patients', this)" class="nav-link active">Patients <span class="nav-badge" id="nav-badge-patients">!</span></a>
+                <a href="#" onclick="showSection('history-view', this)" class="nav-link">Patient History</a>
+                <a href="#" onclick="showSection('reports', this)" class="nav-link">Reports</a>
+                <a href="#" onclick="showSection('tracking', this)" class="nav-link">Tracking <span class="nav-badge" id="nav-badge-tracking">!</span></a>
+                <a href="#" onclick="showSection('doctor-chat', this)" class="nav-link">Chat <span class="nav-badge" id="nav-badge-doctor-chat">!</span></a>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Patients List Section -->
+        <div id="patients" class="section active">
+            <h1>Patient Management</h1>
+            <div class="patients-grid" id="patients-list">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+
+        <!-- Patient History View -->
+        <div id="history-view" class="section">
+            <h1>Patient History</h1>
+            <div class="history-view-container">
+                <div class="patient-selector">
+                    <label>Select Patient:</label>
+                    <select id="history-patient-select" onchange="loadPatientHistory()">
+                        <option value="">-- Select a Patient --</option>
+                    </select>
+                </div>
+                <div id="patient-history-display">
+                    <p class="info-message">Select a patient to view their history</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports" class="section">
+            <h1>Patient Reports</h1>
+            <div class="reports-container">
+                <div class="patient-selector">
+                    <label>Select Patient:</label>
+                    <select id="reports-patient-select" onchange="loadPatientReports()">
+                        <option value="">-- Select a Patient --</option>
+                    </select>
+                </div>
+                <div id="reports-display">
+                    <p class="info-message">Select a patient to view their reports</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking Section -->
+        <div id="tracking" class="section">
+            <h1>Patient Progress Tracking</h1>
+            <div class="tracking-container">
+                <div class="patient-selector">
+                    <label>Select Patient:</label>
+                    <select id="tracking-patient-select" onchange="loadPatientTracking()">
+                        <option value="">-- Select a Patient --</option>
+                    </select>
+                </div>
+                <div class="week-selector">
+                    <button onclick="changeTrackingWeek(-1)" class="btn-secondary">Previous Week</button>
+                    <h3 id="tracking-current-week">Week 1</h3>
+                    <button onclick="changeTrackingWeek(1)" class="btn-secondary">Next Week</button>
+                </div>
+                <div id="tracking-display">
+                    <p class="info-message">Select a patient to view their progress tracking</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Chat Section -->
+        <div id="doctor-chat" class="section">
+            <h1>Chat with Patients</h1>
+            <div class="chat-interface-container">
+                <div class="chat-patients-list">
+                    <h3>Patients</h3>
+                    <div id="chat-patients" class="chat-patients-list-items">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+                <div class="chat-main-area">
+                    <div id="doctor-chat-messages" class="chat-messages">
+                        <p class="info-message">Select a patient to start chatting</p>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="doctor-chat-input" placeholder="Type your message..." class="chat-input">
+                        <button onclick="sendDoctorMessage()" class="btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="remove-images.js"></script>
+    <script src="api.js"></script>
+    <script src="doctor-script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helix - Anti-Drug Addiction App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <div class="site-logo" aria-label="Helix logo">
+                    <img src="images/healix-logo-main.png" alt="Helix Logo" class="logo-image">
+                    <div class="logo-text">HEALIX</div>
+                </div>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('patient', this)">Patient</button>
+                <button class="tab-btn" onclick="switchTab('doctor', this)">Doctor</button>
+            </div>
+
+            <!-- Patient Login Form -->
+            <div id="patient-login" class="login-form active">
+                <h2>Patient Login</h2>
+                <form id="patientForm" onsubmit="loginPatient(event)">
+                    <div class="form-group">
+                        <label for="patient-email">Email</label>
+                        <input type="email" id="patient-email" required placeholder="patient@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="patient-password">Password</label>
+                        <input type="password" id="patient-password" required placeholder="Enter password (min 6 characters)">
+                    </div>
+                    <div id="patient-register-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="patient-name">Name</label>
+                            <input type="text" id="patient-name" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-age">Age (Optional)</label>
+                            <input type="number" id="patient-age" placeholder="Your age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-address">Address (Optional)</label>
+                            <input type="text" id="patient-address" placeholder="Your address">
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-medical-history">Medical History (Optional)</label>
+                            <textarea id="patient-medical-history" placeholder="Brief medical history" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn" id="patient-login-btn">Login as Patient</button>
+                    <p class="demo-info">
+                        <span id="patient-toggle-text">Don't have an account?</span> 
+                        <!-- Click handling is done in script.js; no inline onclick here to avoid double-calling -->
+                        <a href="#" style="color: var(--primary-color);" id="patient-toggle-link">Register here</a>
+                    </p>
+                    <div id="patient-error" class="error-message" style="display: none; color: red; margin-top: 10px; padding: 15px; background: #ffe6e6; border-radius: 5px; white-space: pre-line; line-height: 1.6;"></div>
+                    <div id="patient-success" class="success-message" style="display: none; color: green; margin-top: 10px; padding: 10px; background: #e6ffe6; border-radius: 5px;"></div>
+                </form>
+            </div>
+
+            <!-- Doctor Login Form -->
+            <div id="doctor-login" class="login-form">
+                <h2>Doctor Login</h2>
+                <form id="doctorForm" onsubmit="loginDoctor(event)">
+                    <div class="form-group">
+                        <label for="doctor-email">Email</label>
+                        <input type="email" id="doctor-email" required placeholder="doctor@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor-password">Password</label>
+                        <input type="password" id="doctor-password" required placeholder="Enter password (min 6 characters)">
+                    </div>
+                    <div id="doctor-register-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="doctor-name">Name</label>
+                            <input type="text" id="doctor-name" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-age">Age (Optional)</label>
+                            <input type="number" id="doctor-age" placeholder="Your age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-address">Address (Optional)</label>
+                            <input type="text" id="doctor-address" placeholder="Your address">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-medical-history">Medical History (Optional)</label>
+                            <textarea id="doctor-medical-history" placeholder="Brief medical history / specialization" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn" id="doctor-login-btn">Login as Doctor</button>
+                    <p class="demo-info">
+                        <span id="doctor-toggle-text">Don't have an account?</span> 
+                        <!-- Click handling is done in script.js; no inline onclick here to avoid double-calling -->
+                        <a href="#" style="color: var(--primary-color);" id="doctor-toggle-link">Register here</a>
+                    </p>
+                    <div id="doctor-error" class="error-message" style="display: none; color: red; margin-top: 10px; padding: 15px; background: #ffe6e6; border-radius: 5px; white-space: pre-line; line-height: 1.6;"></div>
+                    <div id="doctor-success" class="success-message" style="display: none; color: green; margin-top: 10px; padding: 10px; background: #e6ffe6; border-radius: 5px;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="remove-images.js"></script>
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

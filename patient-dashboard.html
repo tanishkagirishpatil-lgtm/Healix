@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Helix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-nav">
+                <div class="site-logo" onclick="showSection('dashboard')" style="cursor:pointer;" aria-label="Helix logo">
+                    <img src="images/healix-logo-main.png" alt="Helix Logo" class="logo-image" style="cursor:pointer;">
+                    <div class="logo-text">HEALIX</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('dashboard')" class="nav-link active">Dashboard</a>
+                <a href="#" onclick="showSection('quiz')" class="nav-link">Quiz</a>
+                <a href="#" onclick="showSection('history')" class="nav-link">Medical History</a>
+                <a href="#" onclick="showSection('diet')" class="nav-link">Diet Plan <span class="nav-badge" id="nav-badge-diet">!</span></a>
+                <a href="#" onclick="showSection('exercise')" class="nav-link">Exercise Plan <span class="nav-badge" id="nav-badge-exercise">!</span></a>
+                <a href="#" onclick="showSection('tracker')" class="nav-link">Progress Tracker <span class="nav-badge" id="nav-badge-tracker">!</span></a>
+                <a href="#" onclick="showSection('reminders')" class="nav-link">Reminders</a>
+                <a href="#" onclick="showSection('chat')" class="nav-link">Chat with Doctor <span class="nav-badge" id="nav-badge-chat">!</span></a>
+                <a href="#" onclick="showSection('settings')" class="nav-link">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section active">
+            <h1>Welcome, <span id="welcome-name">Patient</span></h1>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Addiction Level</h3>
+                    <div class="level-display">
+                        <span id="addiction-level" class="level-badge">Not Assessed</span>
+                    </div>
+                    <p>Complete the assessment quiz to determine your addiction level</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Days in Recovery</h3>
+                    <div class="days-counter">
+                        <span id="recovery-days">0</span>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Weekly Progress</h3>
+                    <div class="progress-summary">
+                        <canvas id="weekly-chart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Recent Activities</h3>
+                    <ul class="activity-list" id="recent-activities">
+                        <li>Welcome to Helix! Start your recovery journey.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="motivation-section">
+                <h2>💪 Stay Motivated!</h2>
+                <div class="motivation-grid">
+                    <div class="motivation-card">
+                        <img src="27be2efaf31042a4a6ceb5c24a5a0095.jpg" alt="Motivation">
+                        <div class="motivation-overlay">
+                            <h4>You Can Do It!</h4>
+                            <p>Every step forward is progress</p>
+                        </div>
+                    </div>
+                    <div class="motivation-card">
+                        <img src="288cdecb7fb34c668244a92182413d95.jpg" alt="Motivation">
+                        <div class="motivation-overlay">
+                            <h4>Stay Strong</h4>
+                            <p>Recovery is a journey, not a destination</p>
+                        </div>
+                    </div>
+                    <div class="motivation-card">
+                        <img src="5c0309a84b1543aa856970d2245d28d0.jpg" alt="Motivation">
+                        <div class="motivation-overlay">
+                            <h4>New Beginning</h4>
+                            <p>Today is a fresh start</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz" class="section">
+            <h1>Addiction Quiz</h1>
+            <div class="quiz-container">
+                <div id="quiz-content"></div>
+                <button id="submit-quiz" class="btn-primary" onclick="submitQuiz()" style="display:none;">Submit Assessment</button>
+                <div id="quiz-result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Medical History Section -->
+        <div id="history" class="section">
+            <h1>Medical History</h1>
+            <div class="section-image-header">
+                <img src="087fe0ae3ccb4a8d981431df1fce4b1e.jpg" alt="Health & Recovery">
+            </div>
+            <div class="history-container">
+                <div class="history-card">
+                    <h3>Personal Information</h3>
+                    <div class="info-grid">
+                        <div><strong>Name:</strong> <span id="patient-name">John Doe</span></div>
+                        <div><strong>Age:</strong> <span id="patient-age">32</span></div>
+                        <div><strong>Gender:</strong> <span id="patient-gender">Male</span></div>
+                        <div><strong>Registration Date:</strong> <span id="reg-date">2024-01-15</span></div>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <h3>Treatment History</h3>
+                    <div class="timeline" id="treatment-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024-01-20</div>
+                            <div class="timeline-content">
+                                <h4>Initial Assessment</h4>
+                                <p>Completed addiction assessment quiz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <h3>Medications</h3>
+                    <div id="medications-list">
+                        <p>No medications prescribed yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diet Plan Section -->
+        <div id="diet" class="section">
+            <h1>Personalized Diet Plan</h1>
+            <div class="section-image-header">
+                <img src="7877df5019c04a6e83b19251c28be374.jpg" alt="Healthy Diet">
+            </div>
+            <div id="diet-plan-content">
+                <p class="info-message">Complete the assessment quiz to get your personalized diet plan.</p>
+            </div>
+        </div>
+
+        <!-- Exercise Plan Section -->
+        <div id="exercise" class="section">
+            <h1>Exercise Plan</h1>
+            <div class="section-image-header">
+                <img src="72723cf5d84a44b8ad72164199f666d7.jpg" alt="Exercise Motivation">
+            </div>
+            <div id="exercise-plan-content">
+                <p class="info-message">Complete the assessment quiz to get your personalized exercise plan.</p>
+            </div>
+        </div>
+
+        <!-- Progress Tracker Section -->
+        <div id="tracker" class="section">
+            <h1>Weekly Progress Tracker</h1>
+            <div class="section-image-header">
+                <img src="5c770d8362164452b308753f41ec471a.jpg" alt="Progress Motivation">
+            </div>
+            <div class="tracker-container">
+                <div class="week-selector">
+                    <button onclick="changeWeek(-1)" class="btn-secondary">Previous Week</button>
+                    <h3 id="current-week">Week 1</h3>
+                    <button onclick="changeWeek(1)" class="btn-secondary">Next Week</button>
+                    <button onclick="saveTrackerWeek()" class="btn-primary" style="margin-left:12px;">Save Week</button>
+                </div>
+                <div class="tracker-table-container">
+                    <table class="tracker-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Mood</th>
+                                <th>Cravings</th>
+                                <th>Exercise Completed</th>
+                                <th>Diet Followed</th>
+                                <th>Sleep Hours</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tracker-tbody">
+                            <!-- Dynamically filled -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminders Section -->
+        <div id="reminders" class="section">
+            <h1>Exercise Reminders & Notifications</h1>
+            <div class="reminders-container">
+                <div class="reminder-settings-card">
+                    <h2>Notification Settings</h2>
+                    <div class="reminder-controls">
+                        <div class="reminder-setting">
+                            <label>
+                                <input type="checkbox" id="notifications-enabled" onchange="toggleNotifications()">
+                                Enable Browser Notifications
+                            </label>
+                            <p class="setting-desc">Receive notifications for daily exercise reminders</p>
+                        </div>
+                        <div class="reminder-setting">
+                            <label>Morning Exercise Reminder Time:</label>
+                            <input type="time" id="morning-time" value="08:00" onchange="saveReminderSettings()">
+                            <p class="setting-desc">Set the time for your morning exercise reminder</p>
+                        </div>
+                        <div class="reminder-setting">
+                            <label>Evening Exercise Reminder Time:</label>
+                            <input type="time" id="evening-time" value="18:00" onchange="saveReminderSettings()">
+                            <p class="setting-desc">Set the time for your evening exercise reminder</p>
+                        </div>
+                        <div class="reminder-setting">
+                            <label>Diet Reminder Time:</label>
+                            <input type="time" id="diet-time" value="12:00" onchange="saveReminderSettings()">
+                            <p class="setting-desc">Set the time for meal reminders</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="requestNotificationPermission()" id="permission-btn">Enable Notifications</button>
+                </div>
+                
+                <div class="reminder-status-card">
+                    <h2>Reminder Status</h2>
+                    <div id="reminder-status">
+                        <div class="status-item">
+                            <strong>Notification Permission:</strong> 
+                            <span id="permission-status">Checking...</span>
+                        </div>
+                        <div class="status-item">
+                            <strong>Reminders Active:</strong> 
+                            <span id="reminders-active-status">Inactive</span>
+                        </div>
+                        <div class="status-item">
+                            <strong>Next Reminder:</strong> 
+                            <span id="next-reminder">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reminder-today-card">
+                    <h2>Today's Exercise Reminders</h2>
+                    <img src="d8c14dc734de4b31b0a6828f94491c64.jpg" alt="Exercise Motivation">
+                    <div id="today-exercises">
+                        <p class="info-message">Complete the assessment quiz to get your personalized exercise plan and reminders.</p>
+                    </div>
+                </div>
+
+                <div class="reminder-history-card">
+                    <h2>Reminder History</h2>
+                    <div id="reminder-history">
+                        <p>No reminders sent yet. Enable notifications to start receiving reminders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div id="chat" class="section">
+            <h1>Chat with Your Doctor</h1>
+            <div class="section-image-header">
+                <img src="9c94150eece34f7d8623ada6a3138601.jpg" alt="Support Motivation">
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message doctor-message">
+                        <div class="message-header">
+                            <strong>Dr. Smith</strong>
+                            <span class="message-time">Today, 10:00 AM</span>
+                        </div>
+                        <div class="message-content">Hello! How are you feeling today?</div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your message..." class="chat-input">
+                    <button onclick="sendMessage()" class="btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="section">
+            <h1>Settings</h1>
+            <div class="history-container">
+                <!-- Profile Photo Card -->
+                <div class="history-card profile-photo-card">
+                    <h3>Profile Photo</h3>
+                    <div class="profile-photo-container">
+                        <div class="profile-photo-wrapper">
+                            <img id="profile-photo" src="" alt="Profile Photo" class="profile-photo">
+                            <div class="profile-photo-placeholder" id="profile-photo-placeholder">📷</div>
+                        </div>
+                        <div class="profile-photo-controls">
+                            <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event)">
+                            <button class="btn-primary" onclick="document.getElementById('profile-photo-input').click()">Upload Photo</button>
+                            <button class="btn-secondary" onclick="removeProfilePhoto()">Remove Photo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Details Card -->
+                <div class="history-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3>Account Details</h3>
+                        <button class="btn-secondary" id="edit-account-btn" onclick="toggleEditMode('account')">✏️ Edit</button>
+                    </div>
+                    <div id="account-display" class="info-display">
+                        <div class="info-grid">
+                            <div><strong>Name:</strong> <span id="profile-name">-</span></div>
+                            <div><strong>Email:</strong> <span id="profile-email">-</span></div>
+                            <div><strong>Age:</strong> <span id="profile-age">-</span></div>
+                            <div><strong>Role:</strong> <span id="profile-role">Patient</span></div>
+                        </div>
+                    </div>
+                    <div id="account-edit" class="info-edit" style="display:none;">
+                        <div class="form-group">
+                            <label>Name:</label>
+                            <input type="text" id="edit-name" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Age:</label>
+                            <input type="number" id="edit-age" class="form-control" min="1" max="120">
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-primary" onclick="saveProfileChanges('account')">Save</button>
+                            <button class="btn-secondary" onclick="toggleEditMode('account')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical & Address Info Card -->
+                <div class="history-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3>Medical & Address Info</h3>
+                        <button class="btn-secondary" id="edit-medical-btn" onclick="toggleEditMode('medical')">✏️ Edit</button>
+                    </div>
+                    <div id="medical-display" class="info-display">
+                        <p><strong>Address:</strong> <span id="profile-address">Add your address during registration.</span></p>
+                        <p><strong>Medical History:</strong> <span id="profile-medical">Add your medical history during registration.</span></p>
+                    </div>
+                    <div id="medical-edit" class="info-edit" style="display:none;">
+                        <div class="form-group">
+                            <label>Address:</label>
+                            <textarea id="edit-address" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Medical History:</label>
+                            <textarea id="edit-medical" class="form-control" rows="4"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-primary" onclick="saveProfileChanges('medical')">Save</button>
+                            <button class="btn-secondary" onclick="toggleEditMode('medical')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payments Card -->
+                <div class="history-card">
+                    <h3>Payments</h3>
+                    <p>No payments recorded yet. This section will show your payment history in the future.</p>
+                </div>
+
+                <!-- Logout Card -->
+                <div class="history-card">
+                    <h3>Account</h3>
+                    <p>Manage your account and session.</p>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="remove-images.js"></script>
+    <script src="api.js"></script>
+    <script src="patient-script.js"></script>
+</body>
+</html>
+
